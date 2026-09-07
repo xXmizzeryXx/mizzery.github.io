@@ -1,525 +1,1286 @@
-<!DOCTYPE html>
+```html
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mizzery — Developer</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Xyzrium — Developer</title>
+
+<meta
+  name="description"
+  content="Xyzrium — developer, co-owner of Plutonium Network, and professional builder of questionable software."
+>
+
 <style>
 :root {
-  --bg: #0e0e0e;
-  --bg2: #161616;
-  --line: rgba(255,255,255,0.08);
-  --text: #f0ede8;
-  --muted: #666;
-  --accent: #c8b89a;
-  --accent2: #7eb8c9;
-  --white: #ffffff;
+  --bg: #08090b;
+  --surface: #101216;
+  --surface-2: #14161b;
+  --surface-hover: #191c22;
+
+  --text: #f1f1f3;
+  --muted: #9297a3;
+  --dim: #626772;
+
+  --border: rgba(255,255,255,.075);
+  --border-hover: rgba(255,255,255,.14);
+
+  --purple: #9b7cff;
+  --purple-soft: rgba(155,124,255,.12);
+
+  --green: #7ee787;
+
+  --radius: 16px;
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+* {
+  box-sizing: border-box;
+}
 
-::selection { background: var(--accent); color: #0e0e0e; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  background: var(--bg);
+  margin: 0;
+  background:
+    radial-gradient(
+      circle at 80% 0%,
+      rgba(111, 76, 180, .10),
+      transparent 30rem
+    ),
+    var(--bg);
+
   color: var(--text);
-  font-family: 'DM Sans', sans-serif;
-  font-weight: 300;
-  line-height: 1.6;
-  cursor: none;
-  overflow-x: hidden;
+
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  line-height: 1.65;
 }
 
-.cursor {
-  position: fixed; z-index: 9999;
-  width: 8px; height: 8px; border-radius: 50%;
-  background: var(--accent); pointer-events: none;
-  transform: translate(-50%, -50%);
-  transition: transform .15s ease, width .2s ease, height .2s ease, background .2s ease;
-  mix-blend-mode: difference;
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .18;
+
+  background-image:
+    linear-gradient(
+      rgba(255,255,255,.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,.02) 1px,
+      transparent 1px
+    );
+
+  background-size: 64px 64px;
+
+  mask-image:
+    linear-gradient(
+      to bottom,
+      black,
+      transparent 70%
+    );
 }
-.cursor-ring {
-  position: fixed; z-index: 9998;
-  width: 32px; height: 32px; border-radius: 50%;
-  border: 1px solid rgba(200,184,154,0.4); pointer-events: none;
-  transform: translate(-50%, -50%);
-  transition: transform .4s ease, width .3s ease, height .3s ease, opacity .3s ease;
+
+a {
+  color: inherit;
+  text-decoration: none;
 }
-body:has(a:hover) .cursor { width: 14px; height: 14px; background: var(--white); }
-body:has(a:hover) .cursor-ring { width: 48px; height: 48px; opacity: .6; }
+
+.container {
+  width: min(1050px, calc(100% - 36px));
+  margin: auto;
+}
+
+/* NAV */
 
 nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 28px 60px;
-  mix-blend-mode: normal;
-  transition: background .4s, padding .4s;
-}
-nav.scrolled {
-  background: rgba(14,14,14,0.92);
-  backdrop-filter: blur(16px);
-  padding: 18px 60px;
-  border-bottom: 1px solid var(--line);
-}
-.nav-logo {
-  font-family: 'DM Serif Display', serif;
-  font-size: 18px; letter-spacing: .5px;
-  color: var(--text); text-decoration: none;
-}
-.nav-links { display: flex; gap: 36px; list-style: none; }
-.nav-links a {
-  font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
-  color: var(--muted); text-decoration: none; transition: color .2s;
-}
-.nav-links a:hover { color: var(--text); }
+  position: sticky;
+  top: 16px;
+  z-index: 20;
 
-section { padding: 120px 60px; max-width: 1200px; margin: 0 auto; }
+  width: min(1050px, calc(100% - 28px));
+  margin: 16px auto 0;
 
-.reveal {
-  opacity: 0; transform: translateY(24px);
-  transition: opacity .7s ease, transform .7s ease;
-}
-.reveal.visible { opacity: 1; transform: translateY(0); }
+  padding: 8px 9px;
 
-.hero-section {
-  min-height: 100vh; padding: 0 60px;
-  max-width: 1200px; margin: 0 auto;
-  display: flex; flex-direction: column; justify-content: center;
-  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border: 1px solid var(--border);
+  border-radius: 14px;
+
+  background: rgba(9,10,12,.82);
+  backdrop-filter: blur(18px);
+
+  box-shadow:
+    0 10px 40px rgba(0,0,0,.22);
 }
-.hero-eyebrow {
-  font-size: 11px; font-weight: 500; letter-spacing: 3px;
-  text-transform: uppercase; color: var(--accent);
-  margin-bottom: 24px; display: flex; align-items: center; gap: 12px;
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 5px 8px;
+
+  font-size: 14px;
+  font-weight: 750;
+  letter-spacing: -.02em;
 }
-.hero-eyebrow::before {
-  content: ''; width: 32px; height: 1px; background: var(--accent);
-}
-.hero-name {
-  font-family: 'DM Serif Display', serif;
-  font-size: clamp(4rem, 10vw, 9rem);
-  line-height: .95; letter-spacing: -2px;
-  color: var(--white); margin-bottom: 32px;
-}
-.hero-name em {
-  font-style: italic; color: var(--accent);
+
+.logo img {
+  width: 27px;
+  height: 27px;
+  border-radius: 8px;
   display: block;
 }
-.hero-desc {
-  font-size: 18px; color: var(--muted); max-width: 480px;
-  line-height: 1.7; margin-bottom: 48px; font-weight: 300;
-}
-.hero-desc strong { color: var(--text); font-weight: 400; }
-.hero-cta {
-  display: flex; gap: 16px; align-items: center;
-}
-.btn {
-  font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
-  padding: 14px 28px; border-radius: 2px; text-decoration: none;
-  transition: all .25s; display: inline-flex; align-items: center; gap: 8px;
-}
-.btn-primary {
-  background: var(--accent); color: #0e0e0e;
-  border: 1px solid var(--accent);
-}
-.btn-primary:hover { background: transparent; color: var(--accent); }
-.btn-ghost {
-  border: 1px solid var(--line); color: var(--muted);
-}
-.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
-.hero-scroll {
-  position: absolute; bottom: 40px; left: 60px;
-  display: flex; align-items: center; gap: 10px;
-  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+.nav-links {
+  display: flex;
+  gap: 3px;
+}
+
+.nav-links a {
+  padding: 7px 11px;
+
+  border-radius: 9px;
+
+  color: var(--muted);
+  font-size: 13px;
+
+  transition:
+    background .15s ease,
+    color .15s ease;
+}
+
+.nav-links a:hover {
+  background: rgba(255,255,255,.055);
+  color: var(--text);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 650px;
+
+  display: grid;
+  grid-template-columns: 1fr 300px;
+
+  align-items: center;
+  gap: 80px;
+
+  padding: 120px 0 100px;
+}
+
+.hero-copy {
+  max-width: 690px;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: var(--muted);
+
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+
+  font-size: 12px;
+}
+
+.kicker::before {
+  content: "";
+
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: var(--green);
+
+  box-shadow:
+    0 0 10px rgba(126,231,135,.6);
+}
+
+h1 {
+  margin: 18px 0 22px;
+
+  font-size: clamp(52px, 7vw, 82px);
+
+  line-height: .94;
+  letter-spacing: -.075em;
+
+  font-weight: 800;
+}
+
+h1 span {
   color: var(--muted);
 }
-.scroll-line {
-  width: 40px; height: 1px; background: var(--muted);
-  position: relative; overflow: hidden;
+
+.hero-description {
+  max-width: 650px;
+
+  color: var(--muted);
+
+  font-size: 18px;
+  line-height: 1.7;
 }
-.scroll-line::after {
-  content: ''; position: absolute; top: 0; left: -100%;
-  width: 100%; height: 100%; background: var(--accent);
-  animation: scrollAnim 2s ease infinite;
+
+.hero-description strong {
+  color: #d8d9de;
+  font-weight: 550;
 }
-@keyframes scrollAnim {
-  0% { left: -100%; }
-  50% { left: 0%; }
-  100% { left: 100%; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+
+  margin-top: 28px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 9px 13px;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  background: rgba(255,255,255,.035);
+
+  font-size: 13px;
+  font-weight: 650;
+
+  transition:
+    transform .15s ease,
+    border .15s ease,
+    background .15s ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+
+  border-color: var(--border-hover);
+  background: rgba(255,255,255,.07);
+}
+
+.button.primary {
+  background: var(--text);
+  color: #090a0c;
+  border-color: transparent;
+}
+
+.button.primary:hover {
+  background: #fff;
+}
+
+/* PROFILE */
+
+.profile {
+  position: relative;
+}
+
+.profile-card {
+  padding: 18px;
+
+  border: 1px solid var(--border);
+  border-radius: 20px;
+
+  background: var(--surface);
+
+  box-shadow:
+    0 30px 80px rgba(0,0,0,.3);
+}
+
+.profile-image {
+  width: 100%;
+  aspect-ratio: 1;
+
+  object-fit: cover;
+
+  border-radius: 14px;
+
+  display: block;
+}
+
+.profile-info {
+  padding: 17px 3px 2px;
+}
+
+.profile-name {
+  font-weight: 750;
+  letter-spacing: -.02em;
+}
+
+.profile-handle {
+  color: var(--dim);
+
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+
+  font-size: 12px;
+
+  margin-top: 2px;
+}
+
+.profile-links {
+  display: flex;
+  gap: 6px;
+
+  margin-top: 14px;
+}
+
+.profile-links a {
+  padding: 5px 8px;
+
+  border: 1px solid var(--border);
+  border-radius: 7px;
+
+  color: var(--muted);
+
+  font-size: 11px;
+}
+
+.profile-links a:hover {
+  color: var(--text);
+}
+
+/* SECTIONS */
+
+section {
+  padding: 70px 0;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 30px;
+
+  margin-bottom: 28px;
 }
 
 .section-label {
-  font-size: 10px; font-weight: 500; letter-spacing: 4px; text-transform: uppercase;
-  color: var(--accent); margin-bottom: 60px;
-  display: flex; align-items: center; gap: 16px;
-}
-.section-label::after {
-  content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--accent);
+  margin-bottom: 6px;
+
+  color: var(--purple);
+
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+
+  font-size: 11px;
+
+  text-transform: uppercase;
+  letter-spacing: .12em;
 }
 
-.about-grid {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
-}
-.about-heading {
-  font-family: 'DM Serif Display', serif;
-  font-size: clamp(2.2rem, 4vw, 3.6rem);
-  line-height: 1.1; letter-spacing: -.5px; color: var(--white);
-}
-.about-heading em { font-style: italic; color: var(--accent); }
-.about-body { font-size: 16px; color: var(--muted); line-height: 1.85; }
-.about-body p + p { margin-top: 20px; }
-.about-body strong { color: var(--text); font-weight: 400; }
+h2 {
+  margin: 0;
 
-.about-tags {
-  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px;
-}
-.tag {
-  font-size: 10px; letter-spacing: 2px; text-transform: uppercase; font-weight: 500;
-  padding: 6px 14px; border: 1px solid var(--line); color: var(--muted);
-  border-radius: 2px; transition: all .2s;
-}
-.tag:hover { border-color: var(--accent); color: var(--accent); }
+  font-size: 34px;
+  line-height: 1;
 
-.divider {
-  width: 100%; height: 1px; background: var(--line);
-  max-width: 1200px; margin: 0 auto;
+  letter-spacing: -.055em;
 }
 
-.projects-grid {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
-}
-.project-card {
-  background: var(--bg2); padding: 48px;
-  border: 1px solid var(--line);
-  transition: all .3s; position: relative; overflow: hidden;
-  text-decoration: none; display: block;
-}
-.project-card::before {
-  content: ''; position: absolute; inset: 0;
-  background: linear-gradient(135deg, rgba(200,184,154,0.04), transparent);
-  opacity: 0; transition: opacity .3s;
-}
-.project-card:hover { border-color: rgba(200,184,154,0.3); }
-.project-card:hover::before { opacity: 1; }
-.project-card:hover .project-arrow { transform: translate(4px, -4px); }
+.section-description {
+  max-width: 480px;
 
-.project-num {
-  font-family: 'DM Serif Display', serif; font-style: italic;
-  font-size: 13px; color: var(--accent); margin-bottom: 32px; display: block;
+  margin: 0;
+
+  color: var(--muted);
+
+  font-size: 14px;
 }
-.project-name {
-  font-family: 'DM Serif Display', serif;
-  font-size: 2rem; color: var(--white); margin-bottom: 12px; letter-spacing: -.3px;
+
+/* PROJECTS */
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 10px;
 }
-.project-desc {
-  font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 28px;
+
+.project {
+  min-height: 235px;
+
+  padding: 23px;
+
+  display: flex;
+  flex-direction: column;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  background: var(--surface);
+
+  transition:
+    transform .18s ease,
+    border .18s ease,
+    background .18s ease;
 }
-.project-tags {
-  display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 32px;
+
+.project:hover {
+  transform: translateY(-3px);
+
+  border-color: var(--border-hover);
+
+  background: var(--surface-hover);
 }
-.project-tag {
-  font-size: 9px; letter-spacing: 2px; text-transform: uppercase; font-weight: 500;
-  padding: 4px 10px; border: 1px solid var(--line); color: var(--muted); border-radius: 2px;
+
+.project.featured {
+  grid-column: span 2;
+
+  min-height: 265px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(155,124,255,.07),
+      transparent 50%
+    ),
+    var(--surface);
 }
+
+.project-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 28px;
+}
+
+.project-number {
+  color: var(--dim);
+
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+
+  font-size: 11px;
+}
+
+.project-type {
+  color: var(--muted);
+
+  font-size: 11px;
+}
+
+.project h3 {
+  margin: 0 0 7px;
+
+  font-size: 23px;
+
+  letter-spacing: -.035em;
+}
+
+.project p {
+  max-width: 700px;
+
+  margin: 0;
+
+  color: var(--muted);
+
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.project-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: auto;
+  padding-top: 25px;
+}
+
+.tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tech span {
+  padding: 4px 7px;
+
+  border: 1px solid var(--border);
+  border-radius: 6px;
+
+  color: var(--dim);
+
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+
+  font-size: 10px;
+}
+
 .project-arrow {
-  font-size: 20px; color: var(--accent);
-  transition: transform .25s ease;
-  display: inline-block;
+  color: var(--dim);
+  font-size: 16px;
 }
-.project-card.featured {
-  grid-column: span 2; padding: 64px;
-  display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
-}
-.project-card.featured .project-name { font-size: 3rem; }
 
-.contact-wrap {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
-}
-.contact-heading {
-  font-family: 'DM Serif Display', serif;
-  font-size: clamp(2.2rem, 4vw, 3.6rem);
-  line-height: 1.1; color: var(--white); letter-spacing: -.5px;
-}
-.contact-heading em { font-style: italic; color: var(--accent); }
-.contact-sub { font-size: 15px; color: var(--muted); margin-top: 20px; line-height: 1.7; }
+/* ABOUT */
 
-.contact-links { display: flex; flex-direction: column; gap: 4px; }
-.contact-link {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 20px 0; border-bottom: 1px solid var(--line);
-  text-decoration: none; transition: all .2s; group: true;
+.about {
+  display: grid;
+  grid-template-columns: .75fr 1.25fr;
+
+  gap: 10px;
 }
-.contact-link:first-child { border-top: 1px solid var(--line); }
-.contact-link:hover { padding-left: 8px; }
-.contact-link:hover .cl-label { color: var(--white); }
-.contact-link:hover .cl-icon { color: var(--accent); transform: translate(3px, -3px); }
-.cl-left { display: flex; flex-direction: column; gap: 3px; }
-.cl-type { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); }
-.cl-label { font-size: 16px; color: var(--text); font-weight: 400; transition: color .2s; }
-.cl-icon { color: var(--muted); font-size: 14px; transition: all .25s; }
+
+.about-card {
+  padding: 25px;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  background: var(--surface);
+}
+
+.about-card p {
+  color: var(--muted);
+
+  font-size: 14px;
+}
+
+.about-card p:first-child {
+  margin-top: 0;
+}
+
+.about-card p:last-child {
+  margin-bottom: 0;
+}
+
+.big-quote {
+  font-size: 25px;
+
+  line-height: 1.25;
+
+  letter-spacing: -.045em;
+
+  color: #dddde2;
+}
+
+.highlight {
+  color: var(--purple);
+}
+
+/* GITHUB */
+
+.github-section {
+  padding-top: 30px;
+}
+
+.github-card {
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 30px;
+
+  border: 1px solid var(--border);
+  border-radius: 18px;
+
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(155,124,255,.1),
+      transparent 30%
+    ),
+    var(--surface);
+}
+
+.github-card::after {
+  content: "</>";
+
+  position: absolute;
+
+  right: 30px;
+  bottom: -18px;
+
+  color: rgba(255,255,255,.025);
+
+  font-family:
+    ui-monospace,
+    monospace;
+
+  font-size: 120px;
+  font-weight: 800;
+}
+
+.github-card h2 {
+  margin-bottom: 10px;
+}
+
+.github-card p {
+  max-width: 600px;
+
+  margin: 0;
+
+  color: var(--muted);
+
+  font-size: 14px;
+}
+
+/* FOOTER */
 
 footer {
-  border-top: 1px solid var(--line);
-  padding: 32px 60px;
-  display: flex; align-items: center; justify-content: space-between;
-  max-width: 100%;
-}
-.footer-copy { font-size: 12px; color: var(--muted); letter-spacing: 1px; }
-.footer-logo {
-  font-family: 'DM Serif Display', serif;
-  font-size: 16px; color: var(--muted); text-decoration: none;
-  transition: color .2s;
-}
-.footer-logo:hover { color: var(--accent); }
+  margin-top: 70px;
 
-@media (max-width: 768px) {
-  nav { padding: 24px 24px; }
-  nav.scrolled { padding: 16px 24px; }
-  .nav-links { display: none; }
-  .hero-section, section { padding-left: 24px; padding-right: 24px; }
-  .hero-name { font-size: clamp(3rem, 12vw, 5rem); }
-  .about-grid, .contact-wrap { grid-template-columns: 1fr; gap: 48px; }
-  .projects-grid { grid-template-columns: 1fr; }
-  .project-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
-  footer { padding: 24px; flex-direction: column; gap: 12px; text-align: center; }
-  .hero-scroll { left: 24px; }
+  padding: 28px 0 35px;
+
+  border-top: 1px solid var(--border);
+
+  color: var(--dim);
+
+  font-size: 12px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.footer-inner a:hover {
+  color: var(--text);
+}
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+
+  .hero {
+    grid-template-columns: 1fr;
+
+    gap: 35px;
+
+    padding-top: 90px;
+  }
+
+  .profile {
+    max-width: 270px;
+  }
+
+  .projects {
+    grid-template-columns: 1fr;
+  }
+
+  .project.featured {
+    grid-column: span 1;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+  }
+
+  .section-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  h1 {
+    font-size: 58px;
+  }
+}
+
+@media (max-width: 500px) {
+
+  .container {
+    width: min(100% - 24px, 1050px);
+  }
+
+  nav {
+    width: calc(100% - 18px);
+  }
+
+  .nav-links a:nth-child(2) {
+    display: none;
+  }
+
+  .hero {
+    padding-top: 70px;
+  }
+
+  h1 {
+    font-size: 51px;
+  }
+
+  .hero-description {
+    font-size: 16px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+  }
 }
 </style>
 </head>
+
 <body>
 
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
+<nav>
 
-<nav id="nav">
-  <a href="#" class="nav-logo">Mizzery</a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
+  <a class="logo" href="#">
+    <img
+      src="https://avatars.githubusercontent.com/u/209141327?s=128&v=4"
+      alt="Xyzrium"
+    >
+    xyzrium
+  </a>
+
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="https://github.com/xXmizzeryXx" target="_blank">
+      GitHub ↗
+    </a>
+  </div>
+
 </nav>
 
-<div class="hero-section">
-  <div class="hero-eyebrow">Developer & Founder</div>
-  <h1 class="hero-name">
-    Building
-    <em>things that</em>
-    matter.
-  </h1>
-  <p class="hero-desc">
-    I'm <strong>Mizzery</strong> — the developer behind Eclipse, Tide, and Zeno,
-    and the founder of ZenoPack. I build platforms and open standards for the web.
-  </p>
-  <div class="hero-cta">
-    <a href="#projects" class="btn btn-primary">View Work</a>
-    <a href="#contact" class="btn btn-ghost">Get in Touch</a>
-  </div>
-  <div class="hero-scroll">
-    <div class="scroll-line"></div>
-    Scroll
-  </div>
-</div>
 
-<div class="divider"></div>
+<main class="container">
+
+<section class="hero">
+
+  <div class="hero-copy">
+
+    <div class="kicker">
+      currently building stuff
+    </div>
+
+    <h1>
+      Hi, I'm Xyzrium.<br>
+      <span>I make software.</span>
+    </h1>
+
+    <p class="hero-description">
+      I'm a developer who likes making things, figuring out how they work,
+      and occasionally making them considerably more complicated than they
+      needed to be.
+      <br><br>
+      I work on <strong>web stuff, Windows tools, browsers, networking,
+      C++, WebAssembly</strong> and whatever else happens to look interesting.
+    </p>
+
+    <div class="actions">
+
+      <a class="button primary" href="#work">
+        See what I've made
+      </a>
+
+      <a
+        class="button"
+        href="https://github.com/xXmizzeryXx"
+        target="_blank"
+      >
+        GitHub ↗
+      </a>
+
+    </div>
+
+  </div>
+
+
+  <div class="profile">
+
+    <div class="profile-card">
+
+      <img
+        class="profile-image"
+        src="https://avatars.githubusercontent.com/u/209141327?s=512&v=4"
+        alt="Xyzrium's GitHub profile picture"
+      >
+
+      <div class="profile-info">
+
+        <div class="profile-name">
+          xyzriumツ
+        </div>
+
+        <div class="profile-handle">
+          @xXmizzeryXx
+        </div>
+
+        <div class="profile-links">
+
+          <a
+            href="https://github.com/xXmizzeryXx"
+            target="_blank"
+          >
+            GitHub
+          </a>
+
+          <a
+            href="https://github.com/plutonium-net"
+            target="_blank"
+          >
+            Plutonium
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<section id="work">
+
+  <div class="section-header">
+
+    <div>
+
+      <div class="section-label">
+        projects
+      </div>
+
+      <h2>
+        Things I've worked on.
+      </h2>
+
+    </div>
+
+    <p class="section-description">
+      Some of the projects I've spent an unreasonable amount of time on.
+      There are more on GitHub.
+    </p>
+
+  </div>
+
+
+  <div class="projects">
+
+
+    <!-- FLUX -->
+
+    <a
+      class="project featured"
+      href="https://github.com/xXmizzeryXx/flux-worker"
+      target="_blank"
+    >
+
+      <div class="project-top">
+
+        <span class="project-number">
+          01
+        </span>
+
+        <span class="project-type">
+          infrastructure ↗
+        </span>
+
+      </div>
+
+      <div>
+
+        <h3>
+          Flux
+        </h3>
+
+        <p>
+          A web proxy running on Cloudflare Workers. This started as
+          an experiment and turned into me learning considerably more
+          about how browsers actually make requests.
+        </p>
+
+      </div>
+
+      <div class="project-bottom">
+
+        <div class="tech">
+          <span>JavaScript</span>
+          <span>Cloudflare</span>
+          <span>Workers</span>
+          <span>Web APIs</span>
+        </div>
+
+        <span class="project-arrow">
+          ↗
+        </span>
+
+      </div>
+
+    </a>
+
+
+    <!-- PLUTONIUM -->
+
+    <a
+      class="project"
+      href="https://github.com/plutonium-net/Plutonium"
+      target="_blank"
+    >
+
+      <div class="project-top">
+
+        <span class="project-number">
+          02
+        </span>
+
+        <span class="project-type">
+          organization
+        </span>
+
+      </div>
+
+      <div>
+
+        <h3>
+          Plutonium Network
+        </h3>
+
+        <p>
+          The larger ecosystem behind a lot of my work. I co-own
+          Plutonium and work with other developers on open-source
+          projects spanning web, games, software, and infrastructure.
+        </p>
+
+      </div>
+
+      <div class="project-bottom">
+
+        <div class="tech">
+          <span>Open Source</span>
+          <span>Infrastructure</span>
+          <span>Collaboration</span>
+        </div>
+
+        <span class="project-arrow">
+          ↗
+        </span>
+
+      </div>
+
+    </a>
+
+
+    <!-- ECLIPSE -->
+
+    <a
+      class="project"
+      href="https://github.com/xXmizzeryXx/eclipsev3"
+      target="_blank"
+    >
+
+      <div class="project-top">
+
+        <span class="project-number">
+          03
+        </span>
+
+        <span class="project-type">
+          platform
+        </span>
+
+      </div>
+
+      <div>
+
+        <h3>
+          Eclipse v3
+        </h3>
+
+        <p>
+          One of my larger web experiments. Basically me trying to
+          figure out how far I could take an idea instead of just
+          making another normal website.
+        </p>
+
+      </div>
+
+      <div class="project-bottom">
+
+        <div class="tech">
+          <span>HTML</span>
+          <span>Web</span>
+          <span>JavaScript</span>
+        </div>
+
+        <span class="project-arrow">
+          ↗
+        </span>
+
+      </div>
+
+    </a>
+
+
+    <!-- PLUTOPACK -->
+
+    <a
+      class="project"
+      href="https://github.com/plutonium-net/plutopack"
+      target="_blank"
+    >
+
+      <div class="project-top">
+
+        <span class="project-number">
+          04
+        </span>
+
+        <span class="project-type">
+          specification
+        </span>
+
+      </div>
+
+      <div>
+
+        <h3>
+          PlutoPack
+        </h3>
+
+        <p>
+          A package format designed around game files and the wider
+          Plutonium ecosystem.
+        </p>
+
+      </div>
+
+      <div class="project-bottom">
+
+        <div class="tech">
+          <span>Specification</span>
+          <span>Game tech</span>
+          <span>Plutonium</span>
+        </div>
+
+        <span class="project-arrow">
+          ↗
+        </span>
+
+      </div>
+
+    </a>
+
+
+    <!-- CUSTOMNEW -->
+
+    <a
+      class="project"
+      href="https://github.com/plutonium-net/CustomNew"
+      target="_blank"
+    >
+
+      <div class="project-top">
+
+        <span class="project-number">
+          05
+        </span>
+
+        <span class="project-type">
+          Windows
+        </span>
+
+      </div>
+
+      <div>
+
+        <h3>
+          CustomNew
+        </h3>
+
+        <p>
+          A small Windows utility for creating files with whatever
+          extension you want directly from File Explorer.
+        </p>
+
+      </div>
+
+      <div class="project-bottom">
+
+        <div class="tech">
+          <span>PowerShell</span>
+          <span>Windows</span>
+          <span>Explorer</span>
+        </div>
+
+        <span class="project-arrow">
+          ↗
+        </span>
+
+      </div>
+
+    </a>
+
+  </div>
+
+</section>
+
 
 <section id="about">
-  <div class="section-label reveal">About</div>
-  <div class="about-grid">
-    <div class="reveal" style="transition-delay:.1s">
-      <h2 class="about-heading">
-        I own what<br>
-        <em>I build.</em>
+
+  <div class="section-header">
+
+    <div>
+
+      <div class="section-label">
+        about
+      </div>
+
+      <h2>
+        A little context.
       </h2>
+
     </div>
-    <div class="reveal" style="transition-delay:.2s">
-      <div class="about-body">
-        <p>
-          I'm a <strong>half-stack developer</strong> focused on building
-          browser-based platforms that actually work for real people in real situations.
-          My work sits at the intersection of accessibility, performance, and clean design.
-        </p>
-        <p>
-          I own <strong>Eclipse</strong>, <strong>Tide</strong>, and <strong>Zeno</strong> —
-          three platforms built from the ground up with no shortcuts.
-          I also founded <strong>ZenoPack</strong>, an open game packaging standard
-          that's already being adopted across the unblocked gaming community.
-        </p>
-        <p>
-          I care about making things that feel right — not just things that ship.
-        </p>
-      </div>
-      <div class="about-tags">
-        <span class="tag">HTML</span>
-        <span class="tag">CSS</span>
-        <span class="tag">JavaScript</span>
-        <span class="tag">Service Workers</span>
-        <span class="tag">IndexedDB</span>
-        <span class="tag">WebRTC</span>
-        <span class="tag">Open Standards</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<section id="projects">
-  <div class="section-label reveal">Projects</div>
-  <div class="projects-grid">
-
-    <div class="project-card featured reveal">
-      <div>
-        <span class="project-num">01 — Featured</span>
-        <div class="project-name">Eclipse Suite</div>
-        <div class="project-tags">
-          <span class="project-tag">Owner</span>
-          <span class="project-tag">Main Developer</span>
-          <span class="project-tag">Platform</span>
-        </div>
-      </div>
-      <div>
-        <p class="project-desc">
-          Eclipse is an all-in-one browser-based platform built for speed, privacy,
-          and a seamless modern experience. Games, streaming, a built-in browser,
-          terminal, and more — all under one roof. Designed and developed entirely by me.
-        </p>
-        <span class="project-arrow">↗</span>
-      </div>
-    </div>
-
-    <a href="https://github.com/xXmizzeryXx/zenopack" target="_blank" class="project-card reveal" style="transition-delay:.1s">
-      <span class="project-num">02</span>
-      <div class="project-name">ZenoPack</div>
-      <div class="project-tags">
-        <span class="project-tag">Founder</span>
-        <span class="project-tag">Open Standard</span>
-        <span class="project-tag">npm</span>
-      </div>
-      <p class="project-desc">
-        An open game packaging format for browser-based platforms. One file carries
-        everything a game needs. Already adopted by multiple sites across the community
-        and published on npm.
-      </p>
-      <span class="project-arrow">↗</span>
-    </a>
-
-    <a href="https://tinyurl.com/zenodeployment" target="_blank" class="project-card reveal" style="transition-delay:.2s">
-      <span class="project-num">03</span>
-      <div class="project-name">Zeno</div>
-      <div class="project-tags">
-        <span class="project-tag">Owner</span>
-        <span class="project-tag">Developer</span>
-        <span class="project-tag">Browser App</span>
-      </div>
-      <p class="project-desc">
-        A standalone browser platform built within the Eclipse ecosystem.
-        Features a game library with Service Worker persistence, a movie streaming
-        page, and a fully functional JS terminal.
-      </p>
-      <span class="project-arrow">↗</span>
-    </a>
-
-    <div class="project-card reveal" style="transition-delay:.3s">
-      <span class="project-num">04</span>
-      <div class="project-name">Tide</div>
-      <div class="project-tags">
-        <span class="project-tag">Owner</span>
-        <span class="project-tag">Developer</span>
-      </div>
-      <p class="project-desc">
-        Another platform under my ownership, part of the broader
-        Eclipse family of products. Built with the same attention to
-        detail and performance that defines everything I make.
-      </p>
-      <span class="project-arrow">↗</span>
-    </a>
 
   </div>
-</section>
 
-<div class="divider"></div>
 
-<section id="contact">
-  <div class="section-label reveal">Contact</div>
-  <div class="contact-wrap">
-    <div class="reveal" style="transition-delay:.1s">
-      <h2 class="contact-heading">
-        Let's talk<br>
-        <em>seriously.</em>
-      </h2>
-      <p class="contact-sub">
-        Whether it's a partnership, a question about ZenoPack adoption,
-        or something else entirely — reach out. I'm reachable on email and Discord.
+  <div class="about">
+
+    <div class="about-card">
+
+      <div class="big-quote">
+        I mostly start projects because I have an idea and want to see
+        if I can actually make it work.
+      </div>
+
+      <p>
+        Sometimes it works.
+        Sometimes I end up rewriting the entire thing.
       </p>
+
     </div>
-    <div class="contact-links reveal" style="transition-delay:.2s">
-      <a href="mailto:eclipseservicesandwebsites@gmail.com" class="contact-link">
-        <div class="cl-left">
-          <span class="cl-type">Email</span>
-          <span class="cl-label">eclipseservicesandwebsites@gmail.com</span>
-        </div>
-        <i class="fa-solid fa-arrow-up-right cl-icon"></i>
-      </a>
-      <a href="https://discord.com/users/mizzery_saltyy" target="_blank" class="contact-link">
-        <div class="cl-left">
-          <span class="cl-type">Discord</span>
-          <span class="cl-label">@mizzery_saltyy</span>
-        </div>
-        <i class="fa-brands fa-discord cl-icon"></i>
-      </a>
-      <a href="https://github.com/xXmizzeryXx" target="_blank" class="contact-link">
-        <div class="cl-left">
-          <span class="cl-type">GitHub</span>
-          <span class="cl-label">xXmizzeryXx</span>
-        </div>
-        <i class="fa-brands fa-github cl-icon"></i>
-      </a>
+
+
+    <div class="about-card">
+
+      <p>
+        I'm a developer interested in pretty much anything that involves
+        computers. I've worked with web development, Windows,
+        C++, WebAssembly, networking, browsers, game technology,
+        and a lot of smaller experiments.
+      </p>
+
+      <p>
+        I'm also a co-owner of
+        <a
+          href="https://github.com/plutonium-net"
+          class="highlight"
+          target="_blank"
+        >
+          Plutonium Network
+        </a>,
+        where I work with other developers on open-source projects
+        across different parts of software.
+      </p>
+
+      <p>
+        I'm still learning a lot. That's kind of the point.
+      </p>
+
     </div>
+
   </div>
+
 </section>
+
+
+<section class="github-section">
+
+  <div class="github-card">
+
+    <div class="section-label">
+      github
+    </div>
+
+    <h2>
+      There's more stuff over there.
+    </h2>
+
+    <p>
+      I have a somewhat unhealthy number of repositories.
+      Some are finished. Some are experiments. Some probably
+      should have stayed experiments.
+    </p>
+
+    <div class="actions">
+
+      <a
+        class="button primary"
+        href="https://github.com/xXmizzeryXx"
+        target="_blank"
+      >
+        Open GitHub ↗
+      </a>
+
+      <a
+        class="button"
+        href="https://github.com/plutonium-net"
+        target="_blank"
+      >
+        Plutonium Network ↗
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
 
 <footer>
-  <span class="footer-copy">© 2025 Mizzery. All rights reserved.</span>
-  <a href="#" class="footer-logo">Mizzery</a>
+
+  <div class="container footer-inner">
+
+    <span>
+      © 2026 Xyzrium
+    </span>
+
+    <span>
+      made with HTML, CSS & questionable decisions
+    </span>
+
+  </div>
+
 </footer>
 
-<script>
-const cursor = document.getElementById('cursor');
-const ring = document.getElementById('cursorRing');
-let mx = 0, my = 0, rx = 0, ry = 0;
-
-document.addEventListener('mousemove', e => {
-  mx = e.clientX; my = e.clientY;
-  cursor.style.left = mx + 'px';
-  cursor.style.top = my + 'px';
-});
-
-function animRing() {
-  rx += (mx - rx) * 0.12;
-  ry += (my - ry) * 0.12;
-  ring.style.left = rx + 'px';
-  ring.style.top = ry + 'px';
-  requestAnimationFrame(animRing);
-}
-animRing();
-
-window.addEventListener('scroll', () => {
-  const nav = document.getElementById('nav');
-  nav.classList.toggle('scrolled', window.scrollY > 60);
-});
-
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) e.target.classList.add('visible');
-  });
-}, { threshold: 0.12 });
-
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-</script>
 </body>
 </html>
+```
